@@ -33,8 +33,8 @@ Write in US spelling. `uk()` turns the shared text Canadian, but **not** the tex
 - Everything else (sample days, think/actually, timelines, moves, `LIFE`, three of the four odds) is an estimate, and the page says so. Keep saying so until someone who does the job has checked it
 - Actor pay in Canada ($24.44) is from Job Bank's summary page for NOC 53121, seen through a search in December 2026 without its reference period. An older Job Bank page says $24.13 for 2023 to 2024. Check it when you next can
 - Optometrist pay in Canada is from the 2021 census (2020 income), so it is low
-- Some official groups fit a job badly, and `as` or `usas` says so on the page. Project manager in Canada is grouped with administrative officers, so its pay looks low. Policy analyst in the US is grouped with political scientists, so its pay looks high
-- Canadian pay for the ten jobs added in December 2026 (HR to community worker) came from Job Bank through a search, because the site was blocked. Most are for 2023 to 2024; early childhood educator and librarian are for 2024 to 2025. Newer figures may exist for the rest
+- Some official groups fit a job badly, and `as` or `usas` says so on the page. Project manager in Canada is grouped with administrative officers, so its pay looks low. Policy analyst in the US is grouped with political scientists, so its pay looks high. Medical device sales rep is grouped with every kind of technical sales in both countries, and real pay swings with commission
+- Canadian pay for the eleven jobs added in December 2026 (HR to medical device sales rep) came from Job Bank through a search, because the site was blocked. Most are for 2023 to 2024; early childhood educator and librarian are for 2024 to 2025. Newer figures may exist for the rest
 - These `ev` facts were also read only through a search: policy analyst, project manager, baker and librarian. Open the links when you next can
 - There is no grants officer, because neither country has clean pay data for it. Settlement work is part of community worker for the same reason
 

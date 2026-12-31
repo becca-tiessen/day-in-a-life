@@ -4,7 +4,7 @@ A free career quiz for students, and for adults who want a change. It suggests j
 
 - **Quiz:** ten quick questions, then a list of jobs and why each one fits
 - **Random doors:** skip the quiz and open doors to jobs picked at random, each with a clue from the job's day
-- **92 job pages:** a sample day, pay, years of school, odds of getting in, how the career changes over time, and where else it can lead
+- **93 job pages:** a sample day, pay, years of school, odds of getting in, how the career changes over time, and where else it can lead
 - **Degree web:** which degrees lead to which jobs
 - **Canada and the US**, with separate pay and job market numbers
 
