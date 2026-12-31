@@ -1,5 +1,6 @@
 // Opens every page at phone and desktop width, in both countries, then tries 4,000 random sets of quiz answers
 // and a few kinds of people (PEOPLE), with their other answers random.
+// Also plays the tryouts with random choices.
 // Run: node check.js
 const {chromium} = require('playwright');
 const url = 'file://' + require('path').resolve(__dirname, 'index.html');
@@ -33,7 +34,7 @@ async function pages(browser, width, country) {
   await page.goto(url);
   await page.click('#' + country);
   const hashes = await page.evaluate(() => ['home', 'jobs', 'degrees', 'doors',
-    ...sideDoors.J.map(j => 'job-' + j.id), ...Object.keys(sideDoors.DG).map(d => 'degrees-' + d)]);
+    ...Object.keys(sideDoors.G).map(id => 'try-' + id), ...sideDoors.J.map(j => 'job-' + j.id), ...Object.keys(sideDoors.DG).map(d => 'degrees-' + d)]);
   for (const h of hashes) {
     const r = await page.evaluate(async h => {
       location.hash = h;
@@ -113,6 +114,77 @@ async function doors(browser) {
   return {name: 'random doors', bad: [...new Set(bad)]};
 }
 
+// Tryouts: press random buttons through each game many times, say if it was fun, and see that the quiz leans the right way
+async function tryouts(browser, width, country) {
+  const page = await browser.newPage({viewport: {width, height: 800}}), bad = [];
+  page.on('pageerror', e => bad.push('error: ' + e.message));
+  await page.goto(url);
+  await page.click('#' + country);
+  bad.push(...await page.evaluate(async () => {
+    const {G, GOODS, want, profit, best, pace, match, Q} = sideDoors, bad = [], $ = s => [...document.querySelectorAll(s)];
+    const pick = l => l[Math.floor(Math.random() * l.length)], ends = {};
+    for (const id in G) {
+      location.hash = 'try-' + id;
+      await new Promise(r => setTimeout(r, 30));
+      ends[id] = new Set();
+      for (let n = 0; n < (id === 'medi' ? 250 : 40); n++) {  // the best mediator ending comes up 1 time in 27
+        let steps = 0;
+        while (!$('[data-fun]').length && ++steps < 60) {
+          const b = pick($('#game [data-p]:not(:disabled)'));
+          if (!b) { bad.push(id + ' got stuck'); break; }
+          b.click();
+          if (/undefined|NaN|\[object/.test(document.body.innerText)) bad.push(id + ' shows undefined or NaN');
+          if (document.documentElement.scrollWidth > innerWidth) bad.push(id + ' scrolls sideways');
+          if (!$('#game h1').length) bad.push(id + ' has a step with no heading');
+        }
+        // The buyer can swap boxes back and forth for a long time, so finish it by hand
+        if (!$('[data-fun]').length) $('[data-p="more0"]:not(:disabled)')[0]?.click(), $('[data-p="open"]')[0]?.click();
+        if (!$('[data-fun]').length) { bad.push(id + ' never ends'); break; }
+        ends[id].add($('#game h1')[0].textContent);
+        pick($('[data-fun]')).click();
+        if (!$('#after a').length) bad.push(id + ' has no next step');
+        $('#replay')[0].click();
+      }
+    }
+    if (ends.medi.size < 4) bad.push('mediator has only ' + ends.medi.size + ' endings');
+    if (pace([500, 500, 500]) !== 120) bad.push('pace is off');
+    for (const wet of [true, false]) for (const craze of [true, false]) {
+      const w = want({wet, craze}), top = best(w), one = GOODS.map((g, i) => profit(1, i, w));
+      if (one[2] >= 0) bad.push('the scarves should lose money');
+      for (let k = 0; k < 500; k++) {
+        const n = GOODS.map(() => 0);
+        for (let b = 0; b < 10; b++) n[Math.floor(Math.random() * 6)]++;
+        if (n.reduce((s, x, i) => s + profit(x, i, w), 0) > top) bad.push('a guess beat the best possible store');
+      }
+    }
+    // Loving a job should lift it, and not liking it should drop it, whatever the other answers are
+    const N = 400, rate = {};
+    for (const id in G) for (const v of [2, 1, 0]) {
+      let hit = 0;
+      for (let k = 0; k < N; k++) {
+        const a = {};
+        for (const q in Q) { const all = Q[q][1].map((_, i) => i).filter(i => Q[q][1][i][0]); a[q] = q === 'up' ? all : Q[q][2] ? [pick(all)] : pick(all); }
+        hit += match(a, {[id]: v}).slice(0, 5).some(x => x.j.id === id);
+      }
+      rate[id + v] = Math.round(hit / N * 100);
+    }
+    for (const id in G) if (rate[id + 2] < 30 || rate[id + 2] > 85 || rate[id + 0] > 3) bad.push(`${id} in top five: loved ${rate[id + 2]}%, OK ${rate[id + 1]}%, not for me ${rate[id + 0]}%`);
+    return bad;
+  }));
+  // The rhythm game by hand, then what is saved after a reload
+  await page.goto(url + '#home');
+  await page.goto(url + '#try-disp');
+  for (const p of ['ask2', 'send2', 'on', '2']) await page.click(`[data-p="${p}"]`);
+  for (let i = 0; i < 40 && await page.locator('#tap').count(); i++) { await page.click('#tap'); await page.waitForTimeout(400); }
+  if (!/pushes a minute/.test(await page.locator('#game').innerText())) bad.push('tapping does not finish the call');
+  await page.click('[data-fun="2"]');
+  await page.reload();
+  await page.click('nav a >> nth=0');
+  if (!/loved it/.test(await page.locator('.tryout').innerText())) bad.push('the answer is not saved');
+  await page.close();
+  return {name: `tryouts ${width}px ${country}`, bad: [...new Set(bad)]};
+}
+
 function total(parts, N) {
   const bad = parts.flatMap(p => p.bad), pct = Object.keys(parts[0].seen)
     .map(k => [k, +(parts.reduce((s, p) => s + p.seen[k], 0) / N * 100).toFixed(1)]).sort((x, y) => x[1] - y[1]);
@@ -123,7 +195,7 @@ function total(parts, N) {
 
 (async () => {
   const browser = await chromium.launch();
-  const runs = await Promise.all([pages(browser, 360, 'ca'), pages(browser, 360, 'us'), pages(browser, 1100, 'ca'), pages(browser, 1100, 'us'), doors(browser),
+  const runs = await Promise.all([pages(browser, 360, 'ca'), pages(browser, 360, 'us'), pages(browser, 1100, 'ca'), pages(browser, 1100, 'us'), doors(browser), tryouts(browser, 360, 'ca'), tryouts(browser, 1100, 'us'),
     Promise.all([0, 1, 2, 3].map(i => quiz(browser, 1000, PEOPLE.filter((_, k) => k % 4 === i)))).then(p => total(p, 4000))]);
   await browser.close();
   for (const r of runs) console.log(r.bad.length ? 'FAIL' : 'ok  ', r.name, r.bad.slice(0, 10).join(' | '));

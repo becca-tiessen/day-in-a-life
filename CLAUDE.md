@@ -53,6 +53,12 @@ Write in US spelling. `uk()` turns the shared text Canadian, but **not** the tex
 
 `#doors` shows three closed doors with a clue, for people who don't want a quiz. The clue is a line from the job's sample day, so every line should make sense and be fun on its own: one real, specific moment, under about 60 characters, no jargon, and no jokes at the expense of patients or clients. Lines that share a word with the job's name are never used as clues. `deal()` goes through every job before repeating.
 
+## Tryouts
+
+`#try-disp`, `#try-medi` and `#try-buye` are two-minute games, in the `G` object. Each has `be`, `line`, `real` (what the game leaves out), `init`, `view` (must start with an `h1`) and `act`. The game in progress is `play` and isn't saved. How it felt is saved as `st.t` (2 loved it, 1 OK, 0 not for me) and `match` uses it: loving one lifts that job and similar ones, disliking one lowers them (`TRYJOB`, `TRYLIKE`, both our call).
+
+A good tryout has one real decision from the job, a surprise that teaches something true, and no way to lose badly. No jokes at the expense of the person who needs help. The stories, prices and sales numbers are made up; the 100 to 120 pushes a minute in the dispatcher game is the standard CPR rate, so don't change it.
+
 ## Testing the quiz
 
 `node check.js` tries random answers and the people in `PEOPLE` (a history fan, a cook, an office worker who runs things, someone up for no nights or travel). When you add a trait or a question, add a person who should get those jobs. Check that every job has at least one `keep` answer that fits what it is mostly about, since that is the only question just for workers. Today only sound engineer, music therapist, translator and sign language interpreter don't, and `fun` covers those.
