@@ -3,13 +3,15 @@
 A free career quiz for students, and for adults who want a change. It suggests jobs you might love, including many most people never hear about, and shows what they are really like.
 
 - **Quiz:** about nine quick questions, then a list of jobs and why each one fits
-- **60 job pages:** a sample day, pay, years of school, odds of getting in, how the career changes over time, and where else it can lead
+- **80 job pages:** a sample day, pay, years of school, odds of getting in, how the career changes over time, and where else it can lead
 - **Degree web:** which degrees lead to which jobs
 - **Canada and the US**, with separate pay and job market numbers
 
 ## Run it
 
 Open `index.html` in a browser. It is one file, with nothing to install or build.
+
+To check it after a change, run `node check.js` (needs [Playwright](https://playwright.dev)).
 
 ## Where the facts come from
 
