@@ -19,7 +19,7 @@ Pick a 4-letter id and add an entry to each of these in `index.html`:
 | `PIC` | A 100x100 picture |
 | `KIND` | Which filter buttons it appears under |
 
-Only if they apply: `LIFE` (the job normally comes with emergencies, nights or weekends, time away from home, freelance work or hard physical work), `OPEN` (Canadian openings score, when the label misleads), `uo` in `J` (the same for the US), `WK` (well-known jobs, at most two in the top five), and for the degree web `DG` (`d` right away, `m` more school first), `OP` (openings) and `OWN` (lines that are our call, not on the official list). `WJ` holds jobs that are only on the degree web. When one gets a full page, delete it from `WJ` and keep its id.
+Only if they apply: `LIFE` (the job normally comes with emergencies, nights or weekends, time away from home, freelance work or hard physical work), `OPEN` (Canadian openings score, when the label misleads), `uo` in `J` (the same for the US), `gig` in `J` (pay is shown by the hour only, with `hr` for the US, because few people get full-time hours and a yearly figure would mislead), `WK` (well-known jobs, at most two in the top five), and for the degree web `DG` (`d` right away, `m` more school first), `OP` (openings) and `OWN` (lines that are our call, not on the official list). `WJ` holds jobs that are only on the degree web. When one gets a full page, delete it from `WJ` and keep its id.
 
 Write in US spelling. `uk()` turns the shared text Canadian, but **not** the text inside `CA`, so write that in Canadian spelling.
 
@@ -29,6 +29,7 @@ Write in US spelling. `uk()` turns the shared text Canadian, but **not** the tex
 - US pay, growth and openings: BLS and O*NET, 2025 to 2035
 - Hiring facts in `ev` need a link that says exactly that
 - Everything else (sample days, think/actually, timelines, moves, `LIFE`, three of the four odds) is an estimate, and the page says so. Keep saying so until someone who does the job has checked it
+- Actor pay in Canada ($24.44) is from Job Bank's summary page for NOC 53121, seen through a search in December 2026 without its reference period. An older Job Bank page says $24.13 for 2023 to 2024. Check it when you next can
 - Optometrist pay in Canada is from the 2021 census (2020 income), so it is low
 
 ## How the quiz works
@@ -47,5 +48,5 @@ Write in US spelling. `uk()` turns the shared text Canadian, but **not** the tex
 Known weak spots:
 
 - Anesthesiologist, meteorologist, family doctor and occupational therapist still rarely reach the top five on random answers. The first three do come up for people who fit them
-- Food and performing have few jobs behind them. There is no chef, baker, actor or musician yet
+- Food and performing still have few jobs behind them. Musician is only on the degree web, and there is no baker or dancer
 - `LIFE` was filled in from what the job pages already say, not from a source
