@@ -22,4 +22,4 @@ Checked in December 2026:
 - US pay, growth and openings: US Bureau of Labor Statistics and O*NET, 2025 to 2035
 - Hiring facts: linked on the job pages that have them
 
-**These parts are estimates**, not yet checked by people who do the jobs: the sample days, "what people think it is / what it actually is", career timelines, suggested career moves, which jobs come with nights, travel, freelancing, emergencies or physical work, and most of the odds ratings.
+**These parts are estimates**, not yet checked by people who do the jobs: the sample days, "what people think it is / what it actually is", career timelines, suggested career moves, which jobs come with nights, travel, freelancing, emergencies or physical work, how much more school an adult would need, and most of the odds ratings.

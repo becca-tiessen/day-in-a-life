@@ -37,7 +37,8 @@ Write in US spelling. `uk()` turns the shared text Canadian, but **not** the tex
 ## How the quiz works
 
 - Ten questions for everyone. Keep it to about ten: to add one, merge or drop another
-- `Q` holds the questions. Each answer is `[label, {trait: points}, "because you..." phrase, LIFE key]`. `flow()` picks the order: workers get `keep` in place of `sub`
+- `Q` holds the questions. Each answer is `[label, {trait: points}, "because you..." phrase, LIFE key]`. `flow()` picks the order: adults who want a change (`who` 2 to 4) get `keep` in place of `sub`, and `more` in place of `sch`
+- `sch` counts all school after high school. `more` counts only what is still to go, so `left()` gives credit for the diploma or degree picked in `who`. It is a rough estimate, and the results say "maybe". `ANY` lists jobs that hire people with a degree in almost anything
 - A number after a question's answers is how many can be picked. `keep` and `plc` allow three, because most people would keep more than one part of their work and be happy in more than one place. Its "none of it" answer became the None of these button, so its label is empty: don't delete it, or older saved answers shift
 - `up` ("Which of these would you be up for?") lets people pick any number, and is saved as a list. Jobs that come with something they didn't pick drop a little and get a heads-up. They are not removed
 - `match()` adds up trait points, takes off what random answers would give, compares with each job's `w`, then lowers jobs that need more school than wanted, are too medical, or come with something not picked in `up`
