@@ -6,6 +6,8 @@ Everything is in `index.html`: no build step, no libraries. Run `node check.js` 
 
 The same file is also a private claude.ai artifact, "Day in a Life career quiz" (slug `c68a8d27-8555-48a3-b8f1-de11f0336a7f`). Update both.
 
+Commit and push straight to `main`. Nobody else works on this, so there is no need for branches or pull requests.
+
 ## Adding a job
 
 Pick a 4-letter id and add an entry to each of these in `index.html`:
