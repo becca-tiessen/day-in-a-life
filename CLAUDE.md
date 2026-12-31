@@ -38,7 +38,7 @@ Write in US spelling. `uk()` turns the shared text Canadian, but **not** the tex
 
 - Ten questions for everyone. Keep it to about ten: to add one, merge or drop another
 - `Q` holds the questions. Each answer is `[label, {trait: points}, "because you..." phrase, LIFE key]`. `flow()` picks the order: workers get `keep` in place of `sub`
-- A number after a question's answers is how many can be picked. `keep` allows three, because most people would keep more than one part of their work. Its "none of it" answer became the None of these button, so its label is empty: don't delete it, or older saved answers shift
+- A number after a question's answers is how many can be picked. `keep` and `plc` allow three, because most people would keep more than one part of their work and be happy in more than one place. Its "none of it" answer became the None of these button, so its label is empty: don't delete it, or older saved answers shift
 - `up` ("Which of these would you be up for?") lets people pick any number, and is saved as a list. Jobs that come with something they didn't pick drop a little and get a heads-up. They are not removed
 - `match()` adds up trait points, takes off what random answers would give, compares with each job's `w`, then lowers jobs that need more school than wanted, are too medical, or come with something not picked in `up`
 - `five()` gives the top five, `also()` the longer list (40 in total at 80 jobs), plus one wild card

@@ -7,7 +7,7 @@ const url = 'file://' + require('path').resolve(__dirname, 'index.html');
 // [who, their answers by the start of the label, jobs that should show up in at least this % of their top fives, jobs that should stay under 5%]
 const PEOPLE = [
   ['history fan', {who: 'Still in school', sub: 'History', sat: 'The true story'}, {cura: 50, arch: 50}, ['actu', 'acct']],
-  ['history fan at a laptop', {who: 'Still in school', sub: 'History', sat: 'The true story', plc: 'At a laptop', ppl: 'Mostly leave'}, {cura: 50, arch: 50}, ['actu', 'acct']],
+  ['history fan at a laptop', {who: 'Still in school', sub: 'History', sat: 'The true story', plc: 'At home with', ppl: 'Mostly leave'}, {cura: 50, arch: 50}, ['actu', 'acct']],
   ['music fan', {fun: 'Play, mix'}, {soun: 40, must: 22}, []],
   ['cook', {fun: 'Cook'}, {chef: 40, food: 25, diet: 10}, []],
   ['performer', {fun: 'Perform'}, {actr: 35, cost: 12, sign: 10}, []],
@@ -16,6 +16,7 @@ const PEOPLE = [
   ['worker who organizes', {who: 'Working', keep: ['Planning', 'Working with numbers']}, {logi: 25}, []],
   ['worker who teaches', {who: 'Working', keep: ['Teaching', 'Writing']}, {inst: 25, teac: 20}, []],
   ['worker in health care', {who: 'Working', keep: ['Looking after', 'Staying calm'], med: 'Fascinated', plc: 'A hospital'}, {nurs: 20, resp: 20}, []],
+  ['office person', {plc: 'An office'}, {logi: 20, para: 15}, ['wind', 'line']],
   ['up for none of it', {up: []}, {}, ['ship', 'wind', 'line', 'disp', 'resp', 'airt']],
   ['up for all of it', {up: [0, 1, 2, 3, 4], plc: 'Out and about'}, {ship: 20, wind: 20, line: 20}, []],
 ];
