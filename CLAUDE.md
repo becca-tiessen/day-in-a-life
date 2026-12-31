@@ -33,6 +33,10 @@ Write in US spelling. `uk()` turns the shared text Canadian, but **not** the tex
 - Everything else (sample days, think/actually, timelines, moves, `LIFE`, three of the four odds) is an estimate, and the page says so. Keep saying so until someone who does the job has checked it
 - Actor pay in Canada ($24.44) is from Job Bank's summary page for NOC 53121, seen through a search in December 2026 without its reference period. An older Job Bank page says $24.13 for 2023 to 2024. Check it when you next can
 - Optometrist pay in Canada is from the 2021 census (2020 income), so it is low
+- Some official groups fit a job badly, and `as` or `usas` says so on the page. Project manager in Canada is grouped with administrative officers, so its pay looks low. Policy analyst in the US is grouped with political scientists, so its pay looks high
+- Canadian pay for the ten jobs added in December 2026 (HR to community worker) came from Job Bank through a search, because the site was blocked. Most are for 2023 to 2024; early childhood educator and librarian are for 2024 to 2025. Newer figures may exist for the rest
+- These `ev` facts were also read only through a search: policy analyst, project manager, baker and librarian. Open the links when you next can
+- There is no grants officer, because neither country has clean pay data for it. Settlement work is part of community worker for the same reason
 
 ## How the quiz works
 
@@ -42,7 +46,7 @@ Write in US spelling. `uk()` turns the shared text Canadian, but **not** the tex
 - A number after a question's answers is how many can be picked. `keep` and `plc` allow three, because most people would keep more than one part of their work and be happy in more than one place. Its "none of it" answer became the None of these button, so its label is empty: don't delete it, or older saved answers shift
 - `up` ("Which of these would you be up for?") lets people pick any number, and is saved as a list. Jobs that come with something they didn't pick drop a little and get a heads-up. They are not removed
 - `match()` adds up trait points, takes off what random answers would give, compares with each job's `w`, then lowers jobs that need more school than wanted, are too medical, or come with something not picked in `up`
-- `five()` gives the top five, `also()` the longer list (40 in total at 80 jobs), plus one wild card
+- `five()` gives the top five, `also()` the longer list (40 in total), plus one wild card
 - Answers are saved by position in the visitor's browser under `sideDoors`, the site's old name. Add new answers at the **end** of a list, and don't rename that key. Someone with older saved answers is sent to the first question they haven't answered
 
 ## Random doors
@@ -51,11 +55,11 @@ Write in US spelling. `uk()` turns the shared text Canadian, but **not** the tex
 
 ## Testing the quiz
 
-`node check.js` tries random answers and the people in `PEOPLE` (a history fan, a cook, someone up for no nights or travel). When you add a trait or a question, add a person who should get those jobs. Check that every job has at least one `keep` answer that fits what it is mostly about, since that is the only question just for workers. Today only sound engineer, music therapist, translator and sign language interpreter don't, and `fun` covers those.
+`node check.js` tries random answers and the people in `PEOPLE` (a history fan, a cook, an office worker who runs things, someone up for no nights or travel). When you add a trait or a question, add a person who should get those jobs. Check that every job has at least one `keep` answer that fits what it is mostly about, since that is the only question just for workers. Today only sound engineer, music therapist, translator and sign language interpreter don't, and `fun` covers those.
 
 Known weak spots:
 
 - No real person's results have been checked yet, only made-up answers. That is the test that matters most
 - Anesthesiologist, meteorologist, family doctor and occupational therapist still rarely reach the top five on random answers. The first three do come up for people who fit them
-- Food and performing still have few jobs behind them. Musician is only on the degree web, and there is no baker or dancer
+- Food and performing still have few jobs behind them. Musician is only on the degree web, and there is no dancer
 - `LIFE` was filled in from what the job pages already say, not from a source

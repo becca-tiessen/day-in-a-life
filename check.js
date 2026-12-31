@@ -18,6 +18,10 @@ const PEOPLE = [
   ['worker in health care', {who: 'Ready for a change', keep: ['Looking after', 'Staying calm'], med: 'Fascinated', plc: 'A hospital'}, {nurs: 20, resp: 20}, []],
   ['degree holder who wants little more school', {who: 'Ready for a change, with a univ', keep: ['Writing', 'Selling'], more: 'Little'}, {fund: 35, tech: 20}, ['law', 'doct', 'vetn']],
   ['office person', {plc: 'An office'}, {logi: 20, para: 15}, ['wind', 'line']],
+  ['office worker who runs things', {who: 'Ready for a change', keep: ['Planning', 'Getting people'], plc: 'An office'}, {hrsp: 20, proj: 20}, ['wind', 'line']],
+  ['likes kids and stories', {who: 'Still in school', sub: 'Music', win: 'I explained', plc: 'A school'}, {ecee: 20}, ['actu']],
+  ['host', {who: 'Ready for a change', keep: 'Hosting', win: 'I made a whole', plc: 'A kitchen'}, {even: 25, chef: 15}, ['actu']],
+  ['helps neighbors', {win: 'I helped one', sat: 'Why people argue', plc: 'A school'}, {cwor: 25}, []],
   ['up for none of it', {up: []}, {}, ['ship', 'wind', 'line', 'disp', 'resp', 'airt']],
   ['up for all of it', {up: [0, 1, 2, 3, 4], plc: 'Out and about'}, {ship: 20, wind: 20, line: 20}, []],
 ];
