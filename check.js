@@ -27,7 +27,7 @@ async function pages(browser, width, country) {
   page.on('pageerror', e => bad.push('error: ' + e.message));
   await page.goto(url);
   await page.click('#' + country);
-  const hashes = await page.evaluate(() => ['home', 'jobs', 'degrees',
+  const hashes = await page.evaluate(() => ['home', 'jobs', 'degrees', 'doors',
     ...sideDoors.J.map(j => 'job-' + j.id), ...Object.keys(sideDoors.DG).map(d => 'degrees-' + d)]);
   for (const h of hashes) {
     const r = await page.evaluate(async h => {
@@ -83,6 +83,30 @@ async function quiz(browser, N, people) {
   return r;
 }
 
+// Random doors: open three, and deal enough times to see every job
+async function doors(browser) {
+  const page = await browser.newPage({viewport: {width: 360, height: 800}}), bad = [];
+  page.on('pageerror', e => bad.push('error: ' + e.message));
+  await page.goto(url + '#doors');
+  for (let i = 0; i < 3; i++) await page.click(`[data-door="${i}"]`);
+  if (await page.locator('.dr a[href^="#job-"]').count() !== 3) bad.push('three doors did not open');
+  await page.click('#deal');
+  if (await page.locator('[data-door]').count() !== 3) bad.push('new doors are not closed');
+  bad.push(...await page.evaluate(() => {
+    const {J, WK, deal} = sideDoors, seen = new Set(), bad = [];
+    for (let i = 0; i < 60; i++) {
+      const ids = deal().map(d => d.id);
+      ids.forEach(id => seen.add(id));
+      if (new Set(ids).size < 3) bad.push('same job behind two doors');
+      if (ids.filter(id => WK.includes(id)).length > 1) bad.push('two well-known jobs at once');
+    }
+    if (seen.size < J.length) bad.push(`only ${seen.size} jobs came up in 60 rounds`);
+    return bad;
+  }));
+  await page.close();
+  return {name: 'random doors', bad: [...new Set(bad)]};
+}
+
 function total(parts, N) {
   const bad = parts.flatMap(p => p.bad), pct = Object.keys(parts[0].seen)
     .map(k => [k, +(parts.reduce((s, p) => s + p.seen[k], 0) / N * 100).toFixed(1)]).sort((x, y) => x[1] - y[1]);
@@ -93,7 +117,7 @@ function total(parts, N) {
 
 (async () => {
   const browser = await chromium.launch();
-  const runs = await Promise.all([pages(browser, 360, 'ca'), pages(browser, 360, 'us'), pages(browser, 1100, 'ca'), pages(browser, 1100, 'us'),
+  const runs = await Promise.all([pages(browser, 360, 'ca'), pages(browser, 360, 'us'), pages(browser, 1100, 'ca'), pages(browser, 1100, 'us'), doors(browser),
     Promise.all([0, 1, 2, 3].map(i => quiz(browser, 1000, PEOPLE.filter((_, k) => k % 4 === i)))).then(p => total(p, 4000))]);
   await browser.close();
   for (const r of runs) console.log(r.bad.length ? 'FAIL' : 'ok  ', r.name, r.bad.slice(0, 10).join(' | '));

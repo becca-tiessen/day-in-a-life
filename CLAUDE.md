@@ -45,6 +45,10 @@ Write in US spelling. `uk()` turns the shared text Canadian, but **not** the tex
 - `five()` gives the top five, `also()` the longer list (40 in total at 80 jobs), plus one wild card
 - Answers are saved by position in the visitor's browser under `sideDoors`, the site's old name. Add new answers at the **end** of a list, and don't rename that key. Someone with older saved answers is sent to the first question they haven't answered
 
+## Random doors
+
+`#doors` shows three closed doors with a clue, for people who don't want a quiz. The clue is a line from the job's sample day, so write those lines to be fun on their own. `deal()` goes through every job before repeating.
+
 ## Testing the quiz
 
 `node check.js` tries random answers and the people in `PEOPLE` (a history fan, a cook, someone up for no nights or travel). When you add a trait or a question, add a person who should get those jobs. Check that every job has at least one `keep` answer that fits what it is mostly about, since that is the only question just for workers. Today only sound engineer, music therapist, translator and sign language interpreter don't, and `fun` covers those.
