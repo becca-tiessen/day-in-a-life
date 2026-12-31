@@ -2,7 +2,7 @@
 
 A free career quiz for students, and for adults who want a change. It suggests jobs you might love, including many most people never hear about, and shows what they are really like.
 
-- **Quiz:** about nine quick questions, then a list of jobs and why each one fits
+- **Quiz:** ten quick questions, then a list of jobs and why each one fits
 - **80 job pages:** a sample day, pay, years of school, odds of getting in, how the career changes over time, and where else it can lead
 - **Degree web:** which degrees lead to which jobs
 - **Canada and the US**, with separate pay and job market numbers
@@ -22,4 +22,4 @@ Checked in December 2026:
 - US pay, growth and openings: US Bureau of Labor Statistics and O*NET, 2025 to 2035
 - Hiring facts: linked on the job pages that have them
 
-**These parts are estimates**, not yet checked by people who do the jobs: the sample days, "what people think it is / what it actually is", career timelines, suggested career moves, and most of the odds ratings.
+**These parts are estimates**, not yet checked by people who do the jobs: the sample days, "what people think it is / what it actually is", career timelines, suggested career moves, which jobs come with nights, travel, freelancing, emergencies or physical work, and most of the odds ratings.

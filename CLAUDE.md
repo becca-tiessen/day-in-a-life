@@ -19,7 +19,7 @@ Pick a 4-letter id and add an entry to each of these in `index.html`:
 | `PIC` | A 100x100 picture |
 | `KIND` | Which filter buttons it appears under |
 
-Only if they apply: `OPEN` (Canadian openings score, when the label misleads), `uo` in `J` (the same for the US), `WK` (well-known jobs, at most two in the top five), and for the degree web `DG` (`d` right away, `m` more school first), `OP` (openings) and `OWN` (lines that are our call, not on the official list). `WJ` holds jobs that are only on the degree web. When one gets a full page, delete it from `WJ` and keep its id.
+Only if they apply: `LIFE` (the job normally comes with emergencies, nights or weekends, time away from home, freelance work or hard physical work), `OPEN` (Canadian openings score, when the label misleads), `uo` in `J` (the same for the US), `WK` (well-known jobs, at most two in the top five), and for the degree web `DG` (`d` right away, `m` more school first), `OP` (openings) and `OWN` (lines that are our call, not on the official list). `WJ` holds jobs that are only on the degree web. When one gets a full page, delete it from `WJ` and keep its id.
 
 Write in US spelling. `uk()` turns the shared text Canadian, but **not** the text inside `CA`, so write that in Canadian spelling.
 
@@ -28,21 +28,24 @@ Write in US spelling. `uk()` turns the shared text Canadian, but **not** the tex
 - Canadian wages: Job Bank, newest reference period. Outlook: COPS 2026 to 2035, by NOC code
 - US pay, growth and openings: BLS and O*NET, 2025 to 2035
 - Hiring facts in `ev` need a link that says exactly that
-- Everything else (sample days, think/actually, timelines, moves, three of the four odds) is an estimate, and the page says so. Keep saying so until someone who does the job has checked it
+- Everything else (sample days, think/actually, timelines, moves, `LIFE`, three of the four odds) is an estimate, and the page says so. Keep saying so until someone who does the job has checked it
 - Optometrist pay in Canada is from the 2021 census (2020 income), so it is low
 
 ## How the quiz works
 
-- `Q` holds the questions. Each answer is `[label, {trait: points}, "because you..." phrase]`. `flow()` picks the order: workers get `keep` and `done` in place of `sub`
-- `match()` adds up trait points, takes off what random answers would give, compares with each job's `w`, then lowers jobs that need more school than wanted or are too medical
+- Ten questions for everyone. Keep it to about ten: to add one, merge or drop another
+- `Q` holds the questions. Each answer is `[label, {trait: points}, "because you..." phrase, LIFE key]`. `flow()` picks the order: workers get `keep` in place of `sub`
+- `up` ("Which of these would you be up for?") lets people pick any number, and is saved as a list. Jobs that come with something they didn't pick drop a little and get a heads-up. They are not removed
+- `match()` adds up trait points, takes off what random answers would give, compares with each job's `w`, then lowers jobs that need more school than wanted, are too medical, or come with something not picked in `up`
 - `five()` gives the top five, `also()` the longer list (40 in total at 80 jobs), plus one wild card
-- Answers are saved by position in the visitor's browser under `sideDoors`, the site's old name. Add new answers at the **end** of a list, and don't rename that key
+- Answers are saved by position in the visitor's browser under `sideDoors`, the site's old name. Add new answers at the **end** of a list, and don't rename that key. Someone with older saved answers is sent to the first question they haven't answered
 
-## Next up: update the quiz
+## Testing the quiz
 
-The questions were written when there were 30 jobs. Each new job was matched to them, but they have not been rethought for 80. Known weak spots:
+`node check.js` tries random answers and the people in `PEOPLE` (a history fan, a cook, someone up for no nights or travel). When you add a trait or a question, add a person who should get those jobs.
 
-- People who like history get actuary and accountant in their top five
-- Nothing asks about shift work, being away from home, steady versus freelance pay, or physical work, and those now separate many jobs (ship's officer, dispatcher, animator, arborist)
-- Nothing asks about music, food, performing or languages other than English
-- `node check.js` lists the jobs that almost never reach the top five
+Known weak spots:
+
+- Anesthesiologist, meteorologist, family doctor and occupational therapist still rarely reach the top five on random answers. The first three do come up for people who fit them
+- Food and performing have few jobs behind them. There is no chef, baker, actor or musician yet
+- `LIFE` was filled in from what the job pages already say, not from a source

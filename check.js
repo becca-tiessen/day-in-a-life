@@ -1,7 +1,20 @@
-// Opens every page at phone and desktop width, in both countries, then tries 4,000 random sets of quiz answers.
+// Opens every page at phone and desktop width, in both countries, then tries 4,000 random sets of quiz answers
+// and a few kinds of people (PEOPLE), with their other answers random.
 // Run: node check.js
 const {chromium} = require('playwright');
 const url = 'file://' + require('path').resolve(__dirname, 'index.html');
+
+// [who, their answers by the start of the label, jobs that should show up in at least this % of their top fives, jobs that should stay under 5%]
+const PEOPLE = [
+  ['history fan', {who: 'Still in school', sub: 'History', sat: 'The true story'}, {cura: 50, arch: 50}, ['actu', 'acct']],
+  ['history fan at a laptop', {who: 'Still in school', sub: 'History', sat: 'The true story', plc: 'At a laptop', ppl: 'Mostly leave'}, {cura: 50, arch: 50}, ['actu', 'acct']],
+  ['music fan', {fun: 'Play, mix'}, {soun: 40, must: 22}, []],
+  ['cook', {fun: 'Cook'}, {food: 35, diet: 15}, []],
+  ['performer', {fun: 'Perform'}, {cost: 25, sign: 15}, []],
+  ['language fan', {fun: 'Learn another'}, {tran: 35, sign: 35}, []],
+  ['up for none of it', {up: []}, {}, ['ship', 'wind', 'line', 'disp', 'resp', 'airt']],
+  ['up for all of it', {up: [0, 1, 2, 3, 4], plc: 'Out and about'}, {ship: 20, wind: 20, line: 20}, []],
+];
 
 async function pages(browser, width, country) {
   const page = await browser.newPage({viewport: {width, height: 800}}), bad = [];
@@ -23,31 +36,53 @@ async function pages(browser, width, country) {
   return {name: `${width}px ${country}: ${hashes.length} pages`, bad};
 }
 
-async function quiz(browser) {
+// Scoring is slow, so quiz() runs several times at once, each with its share of the random answers and of PEOPLE
+async function quiz(browser, N, people) {
   const page = await browser.newPage();
   await page.goto(url);
-  const r = await page.evaluate(() => {
-    const {J, Q, match} = sideDoors, seen = {}, bad = [];
+  const r = await page.evaluate(([N, people]) => {
+    const {J, Q, match, LIFE} = sideDoors, seen = {}, bad = [];
     for (const j of J) seen[j.id] = 0;
-    const N = 4000;
-    for (let i = 0; i < N; i++) {
-      const a = {};
-      for (const q in Q) a[q] = Math.floor(Math.random() * Q[q][1].length);
-      const m = match(a).filter(x => !(a.med === 2 && x.j.med));
-      for (const x of m.slice(0, 5)) seen[x.j.id]++;
+    const rnd = q => Q[q][2] ? Q[q][1].map((_, k) => k).filter(() => Math.random() < .5) : Math.floor(Math.random() * Q[q][1].length);
+    const run = (n, fixed, count) => {
+      for (let i = 0; i < n; i++) {
+        const a = {};
+        for (const q in Q) a[q] = q in fixed ? fixed[q] : rnd(q);
+        const m = match(a).filter(x => !(a.med === 2 && x.j.med));
+        for (const x of m.slice(0, 5)) count[x.j.id] = (count[x.j.id] || 0) + 1;
+      }
+    };
+    run(N, {}, seen);
+    for (const k in LIFE) for (const id of LIFE[k][1].split(' ')) if (!(id in seen)) bad.push(`LIFE.${k} has unknown job ${id}`);
+    for (const [who, want, atLeast, rare] of people) {
+      const fixed = {}, c = {}, n = 1000;
+      for (const q in want) {
+        fixed[q] = Array.isArray(want[q]) ? want[q] : Q[q][1].findIndex(o => o[0].startsWith(want[q]));
+        if (fixed[q] === -1) bad.push(`${who}: no answer starts with "${want[q]}"`);
+      }
+      run(n, fixed, c);
+      const p = id => (c[id] || 0) / n * 100;
+      for (const id in atLeast) if (p(id) < atLeast[id]) bad.push(`${who} gets ${id} only ${p(id).toFixed(0)}% of the time`);
+      for (const id of rare) if (p(id) >= 5) bad.push(`${who} gets ${id} ${p(id).toFixed(0)}% of the time`);
     }
-    const pct = Object.entries(seen).map(([k, v]) => [k, +(v / N * 100).toFixed(1)]).sort((x, y) => x[1] - y[1]);
-    for (const [k, v] of pct) if (!v) bad.push(k + ' never reaches the top five');
-    return {bad, low: pct.slice(0, 8), high: pct.slice(-8)};
-  });
+    return {bad, seen};
+  }, [N, people]);
   await page.close();
+  return r;
+}
+
+function total(parts, N) {
+  const bad = parts.flatMap(p => p.bad), pct = Object.keys(parts[0].seen)
+    .map(k => [k, +(parts.reduce((s, p) => s + p.seen[k], 0) / N * 100).toFixed(1)]).sort((x, y) => x[1] - y[1]);
+  for (const [k, v] of pct) if (!v) bad.push(k + ' never reaches the top five');
   const show = l => l.map(([k, v]) => `${k} ${v}%`).join(', ');
-  return {name: `quiz. Rarest in top five: ${show(r.low)}. Most common: ${show(r.high)}`, bad: r.bad};
+  return {name: `quiz. Rarest in top five: ${show(pct.slice(0, 8))}. Most common: ${show(pct.slice(-8))}`, bad: [...new Set(bad)]};
 }
 
 (async () => {
   const browser = await chromium.launch();
-  const runs = await Promise.all([pages(browser, 360, 'ca'), pages(browser, 360, 'us'), pages(browser, 1100, 'ca'), pages(browser, 1100, 'us'), quiz(browser)]);
+  const runs = await Promise.all([pages(browser, 360, 'ca'), pages(browser, 360, 'us'), pages(browser, 1100, 'ca'), pages(browser, 1100, 'us'),
+    Promise.all([0, 1, 2, 3].map(i => quiz(browser, 1000, PEOPLE.filter((_, k) => k % 4 === i)))).then(p => total(p, 4000))]);
   await browser.close();
   for (const r of runs) console.log(r.bad.length ? 'FAIL' : 'ok  ', r.name, r.bad.slice(0, 10).join(' | '));
   process.exit(runs.some(r => r.bad.length) ? 1 : 0);
