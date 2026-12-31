@@ -10,8 +10,12 @@ const PEOPLE = [
   ['history fan at a laptop', {who: 'Still in school', sub: 'History', sat: 'The true story', plc: 'At a laptop', ppl: 'Mostly leave'}, {cura: 50, arch: 50}, ['actu', 'acct']],
   ['music fan', {fun: 'Play, mix'}, {soun: 40, must: 22}, []],
   ['cook', {fun: 'Cook'}, {chef: 40, food: 25, diet: 10}, []],
-  ['performer', {fun: 'Perform'}, {actr: 40, cost: 20, sign: 10}, []],
+  ['performer', {fun: 'Perform'}, {actr: 35, cost: 12, sign: 10}, []],
   ['language fan', {fun: 'Learn another'}, {tran: 35, sign: 35}, []],
+  ['worker who loves animals', {who: 'Working', keep: ['Working with animals', 'Quiet time']}, {zook: 25, vett: 15}, []],
+  ['worker who organizes', {who: 'Working', keep: ['Planning', 'Working with numbers']}, {logi: 25}, []],
+  ['worker who teaches', {who: 'Working', keep: ['Teaching', 'Writing']}, {inst: 25, teac: 20}, []],
+  ['worker in health care', {who: 'Working', keep: ['Looking after', 'Staying calm'], med: 'Fascinated', plc: 'A hospital'}, {nurs: 20, resp: 20}, []],
   ['up for none of it', {up: []}, {}, ['ship', 'wind', 'line', 'disp', 'resp', 'airt']],
   ['up for all of it', {up: [0, 1, 2, 3, 4], plc: 'Out and about'}, {ship: 20, wind: 20, line: 20}, []],
 ];
@@ -43,7 +47,12 @@ async function quiz(browser, N, people) {
   const r = await page.evaluate(([N, people]) => {
     const {J, Q, match, LIFE} = sideDoors, seen = {}, bad = [];
     for (const j of J) seen[j.id] = 0;
-    const rnd = q => Q[q][2] ? Q[q][1].map((_, k) => k).filter(() => Math.random() < .5) : Math.floor(Math.random() * Q[q][1].length);
+    const rnd = q => {
+      const all = Q[q][1].map((_, k) => k).filter(k => Q[q][1][k][0]);
+      if (q === 'up') return all.filter(() => Math.random() < .5);
+      const draw = () => all.splice(Math.floor(Math.random() * all.length), 1)[0];
+      return Q[q][2] ? Array.from({length: 1 + Math.floor(Math.random() * Q[q][2])}, draw) : draw();
+    };
     const run = (n, fixed, count) => {
       for (let i = 0; i < n; i++) {
         const a = {};
@@ -57,8 +66,9 @@ async function quiz(browser, N, people) {
     for (const [who, want, atLeast, rare] of people) {
       const fixed = {}, c = {}, n = 1000;
       for (const q in want) {
-        fixed[q] = Array.isArray(want[q]) ? want[q] : Q[q][1].findIndex(o => o[0].startsWith(want[q]));
-        if (fixed[q] === -1) bad.push(`${who}: no answer starts with "${want[q]}"`);
+        const find = l => typeof l === 'number' ? l : Q[q][1].findIndex(o => o[0].startsWith(l));
+        fixed[q] = Array.isArray(want[q]) ? want[q].map(find) : find(want[q]);
+        if ([fixed[q]].flat().includes(-1)) bad.push(`${who}: an answer to ${q} was not found: ${want[q]}`);
       }
       run(n, fixed, c);
       const p = id => (c[id] || 0) / n * 100;

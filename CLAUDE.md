@@ -38,6 +38,7 @@ Write in US spelling. `uk()` turns the shared text Canadian, but **not** the tex
 
 - Ten questions for everyone. Keep it to about ten: to add one, merge or drop another
 - `Q` holds the questions. Each answer is `[label, {trait: points}, "because you..." phrase, LIFE key]`. `flow()` picks the order: workers get `keep` in place of `sub`
+- A number after a question's answers is how many can be picked. `keep` allows three, because most people would keep more than one part of their work. Its "none of it" answer became the None of these button, so its label is empty: don't delete it, or older saved answers shift
 - `up` ("Which of these would you be up for?") lets people pick any number, and is saved as a list. Jobs that come with something they didn't pick drop a little and get a heads-up. They are not removed
 - `match()` adds up trait points, takes off what random answers would give, compares with each job's `w`, then lowers jobs that need more school than wanted, are too medical, or come with something not picked in `up`
 - `five()` gives the top five, `also()` the longer list (40 in total at 80 jobs), plus one wild card
@@ -45,10 +46,11 @@ Write in US spelling. `uk()` turns the shared text Canadian, but **not** the tex
 
 ## Testing the quiz
 
-`node check.js` tries random answers and the people in `PEOPLE` (a history fan, a cook, someone up for no nights or travel). When you add a trait or a question, add a person who should get those jobs.
+`node check.js` tries random answers and the people in `PEOPLE` (a history fan, a cook, someone up for no nights or travel). When you add a trait or a question, add a person who should get those jobs. Check that every job has at least one `keep` answer that fits what it is mostly about, since that is the only question just for workers. Today only sound engineer, music therapist, translator and sign language interpreter don't, and `fun` covers those.
 
 Known weak spots:
 
+- No real person's results have been checked yet, only made-up answers. That is the test that matters most
 - Anesthesiologist, meteorologist, family doctor and occupational therapist still rarely reach the top five on random answers. The first three do come up for people who fit them
 - Food and performing still have few jobs behind them. Musician is only on the degree web, and there is no baker or dancer
 - `LIFE` was filled in from what the job pages already say, not from a source
