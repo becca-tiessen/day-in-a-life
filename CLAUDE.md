@@ -47,7 +47,7 @@ Write in US spelling. `uk()` turns the shared text Canadian, but **not** the tex
 
 ## Random doors
 
-`#doors` shows three closed doors with a clue, for people who don't want a quiz. The clue is a line from the job's sample day, so write those lines to be fun on their own. `deal()` goes through every job before repeating.
+`#doors` shows three closed doors with a clue, for people who don't want a quiz. The clue is a line from the job's sample day, so every line should make sense and be fun on its own: one real, specific moment, under about 60 characters, no jargon, and no jokes at the expense of patients or clients. Lines that share a word with the job's name are never used as clues. `deal()` goes through every job before repeating.
 
 ## Testing the quiz
 
